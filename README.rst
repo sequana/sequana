@@ -270,6 +270,11 @@ Version   Description
             given as ``--reference-file``, crash when the chromosome is missing in the
             annotation, and ``-c chr1,chr2`` with BAM input and mosdepth.
           * FIX/NEW: add directon and PTU bed track generation in gff3
+          * NEW: variant calling report (``sequana html-report``): bar chart of
+            variant types (replaces the pie chart), allele frequency along the genome,
+            variants per kb and Ts/Tv per contig, and with an annotated VCF, variants
+            per gene and a heatmap of amino acid changes.
+          * FIX: broken VCF download link in the variant calling report
 0.25.0    * NEW: ``mmcif.py`` Parse mmCIF protein structure files; download from
             RCSB. ``pairwise.py`` Needleman-Wunsch/Smith-Waterman alignment
             ``substitution_matrices.py`` BLOSUM45/62/80/90, PAM30/70/250 matrices
