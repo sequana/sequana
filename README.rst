@@ -260,6 +260,9 @@ Version   Description
             variants per kb and Ts/Tv per contig, and with an annotated VCF, variants
             per gene and a heatmap of amino acid changes.
           * FIX: broken VCF download link in the variant calling report
+          * FIX: ``FeatureCountMerger.to_tsv`` wrote floats (e.g. 8124.0) when featureCounts is
+            run with ``--fraction``. Counts are now rounded to integers (``round_counts=False``
+            keeps the fractional values) and a warning reports the number of rounded counts (#925).
 0.26.0    * NEW: ``sequana/viewers``: interactive, self-contained HTML genome-track viewer
             (multi-resolution zoom, GC, gene track). ``sequana_coverage`` creates one
             page per chromosome by default (``--no-viewer`` to skip); the old

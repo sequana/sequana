@@ -19,6 +19,7 @@ from pathlib import Path
 
 import colorlog
 
+from sequana.lazy import numpy as np
 from sequana.lazy import pandas as pd
 from sequana.lazy import pylab
 
@@ -277,7 +278,6 @@ class FeatureCountMerger:
     """Merge several feature counts files"""
 
     def __init__(self, pattern="*feature.out", fof=[], skiprows=1):
-
         self.skiprows = skiprows
         if len(fof):
             self.filenames = fof
@@ -297,8 +297,25 @@ class FeatureCountMerger:
             other_df = pd.read_csv(filename, sep="\t", skiprows=self.skiprows)
             self.df = pd.merge(self.df, other_df)
 
-    def to_tsv(self, output_filename="all_features.out"):
-        self.df.to_csv(output_filename, sep="\t", index=False)
+    def to_tsv(self, output_filename="all_features.out", round_counts=True):
+        """Save the merged counts
+
+        :param output_filename: name of the output file
+        :param round_counts: featureCounts run with ``--fraction`` reports fractional
+            counts, which makes pandas write floats everywhere (e.g. 8124.0). Counts are
+            then rounded to integers (halves are rounded up), as expected by
+            DESeq2 for instance. Set to False to keep the fractional counts.
+        """
+        df = self.df
+        # the first columns are the annotations (Geneid, Chr, Start, End, Strand, Length)
+        counts = df.columns[6:]
+        if round_counts and len(counts):
+            df = df.copy()
+            fractional = ((df[counts] % 1) != 0).to_numpy().sum()
+            if fractional:
+                logger.warning(f"{fractional} fractional counts were rounded to integers (see round_counts)")
+            df[counts] = np.floor(df[counts] + 0.5).astype(int)
+        df.to_csv(output_filename, sep="\t", index=False)
 
 
 class FeatureCount:
