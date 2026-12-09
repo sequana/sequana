@@ -158,7 +158,7 @@ def html_report(**kwargs):
         filter_v.to_vcf(kwargs["output_vcf_file"])
 
         # the HTML report
-        VariantCallingModule(filter_v)
+        VariantCallingModule(filter_v, vcf_file=kwargs["output_vcf_file"])
 
 
 # Make the script runnable
